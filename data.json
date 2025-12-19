@@ -1,0 +1,17 @@
+{
+  "clients": [
+    {
+      "name": "mohammed",
+      "phone": "3177666852",
+      "address": "4733 chantily dr"
+    }
+  ],
+  "projects": [
+    {
+      "client": "mohammed",
+      "services": "sand ",
+      "wood": "oak",
+      "sqft": 613.0
+    }
+  ]
+}
