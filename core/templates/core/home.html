@@ -1,0 +1,100 @@
+{% extends "core/base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h4 class="mb-3">Add Project</h4>
+
+          <form method="POST" class="vstack gap-3">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary" type="submit">Add</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h4 class="mb-3">Projects</h4>
+
+          <form class="row g-2 mb-3" method="GET">
+            <div class="col-md-6">
+              <input class="form-control" name="q" value="{{ q }}" placeholder="Search name / phone / email">
+            </div>
+
+            <div class="col-md-4">
+              <select class="form-select" name="service">
+                <option value="">All services</option>
+                {% for val,label in service_choices %}
+                  <option value="{{ val }}" {% if service_filter == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-md-2 d-grid">
+              <button class="btn btn-outline-secondary" type="submit">Filter</button>
+            </div>
+
+            {% if q or service_filter %}
+              <div class="col-12">
+                <a class="btn btn-sm btn-outline-dark" href="{% url 'home' %}">Clear</a>
+              </div>
+            {% endif %}
+          </form>
+
+          {% if projects %}
+            <div class="table-responsive">
+              <table class="table table-sm align-middle">
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Service</th>
+                    <th>Sqft</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th style="width: 160px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for p in projects %}
+                    <tr>
+                      <td>
+                        <div class="fw-semibold">{{ p.client_name }}</div>
+                        <div class="text-muted small">
+                          {% if p.phone %}{{ p.phone }}{% endif %}
+                          {% if p.email %}{% if p.phone %} • {% endif %}{{ p.email }}{% endif %}
+                        </div>
+                      </td>
+                      <td>{{ p.get_service_display }}</td>
+                      <td>{{ p.sqft }}</td>
+                      <td>${{ p.price }}</td>
+                      <td>{{ p.get_status_display }}</td>
+                      <td>
+                        <a class="btn btn-sm btn-outline-primary" href="{% url 'project_edit' p.id %}">Edit</a>
+                        <a class="btn btn-sm btn-outline-danger"
+                           href="{% url 'project_delete' p.id %}"
+                           onclick="return confirm('Delete {{ p.client_name }}?');">
+                          Delete
+                        </a>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <p class="text-muted mb-0">No projects yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+
+

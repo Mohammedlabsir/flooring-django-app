@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+{% block title %}Delete{% endblock %}
+
+{% block content %}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h4 class="mb-2">Delete Project</h4>
+      <p class="mb-3">Are you sure you want to delete <strong>{{ project.client_name }}</strong>?</p>
+
+      <form method="POST" class="d-flex gap-2">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Yes, Delete</button>
+        <a class="btn btn-outline-secondary" href="{% url 'home' %}">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+

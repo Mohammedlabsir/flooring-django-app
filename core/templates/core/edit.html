@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% block title %}Edit - Flooring App{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm" style="max-width: 650px;">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Edit Project</h5>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Update</button>
+        <a class="btn btn-outline-secondary" href="{% url 'home' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
